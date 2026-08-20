@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ZAN AI — ZHELBU Application Assistant</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230E5E56%22/><text x=%2250%22 y=%2266%22 font-size=%2244%22 text-anchor=%22middle%22 fill=%22%23F6F1E7%22 font-family=%22Georgia%22>Z</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+      <rect width="40" height="40" rx="9" fill="var(--ink)"/>
+      <path d="M12 27 V13 h4.5 a5.5 5.5 0 0 1 0 11 H14" stroke="var(--sand)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M23 27 L29 13 M23 13 L29 27" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="brand-text">
+      <span class="brand-name">ZAN&nbsp;AI</span>
+      <span class="brand-sub">Smart Application Assistant</span>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="zhelbu-badge">for <strong>ZHELBU</strong> — Zanzibar Higher Education Loans Board</span>
+    <div class="lang-toggle" id="langToggle">
+      <button data-lang="en" class="lang-btn active" type="button">EN</button>
+      <button data-lang="sw" class="lang-btn" type="button">SW</button>
+    </div>
+  </div>
+</header>
+
+<main class="console">
+
+  <!-- LEFT: Conversation -->
+  <section class="pane chat-pane" aria-label="Conversation with ZAN AI">
+    <div class="pane-head">
+      <span class="pane-eyebrow">Conversation</span>
+      <span class="session-pill" id="sessionPill">connecting…</span>
+    </div>
+
+    <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+
+    <div class="quick-replies" id="quickReplies" hidden></div>
+
+    <div class="upload-zone" id="uploadZone" hidden>
+      <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.pdf,.webp" hidden />
+      <div class="upload-inner" id="uploadDrop">
+        <svg viewBox="0 0 24 24" class="upload-icon" aria-hidden="true"><path d="M12 16V4M12 4l-4 4M12 4l4 4M5 20h14" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p><strong id="uploadLabel">Drop your certificate here</strong></p>
+        <p class="upload-hint">or click to choose a file · JPG, PNG or PDF · max 15MB</p>
+      </div>
+    </div>
+
+    <form class="chat-input-row" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Type your reply…" autocomplete="off" />
+      <button type="submit" class="send-btn" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 12l16-8-6 8 6 8-16-8z" fill="currentColor"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- RIGHT: Live dashboard -->
+  <aside class="pane dash-pane" aria-label="Live application dashboard">
+    <div class="pane-head">
+      <span class="pane-eyebrow">Live Application Status</span>
+      <span class="pane-eyebrow-sub" id="applicantName">Guest applicant</span>
+    </div>
+
+    <div class="door-wrap" aria-hidden="true">
+      <svg id="doorSvg" viewBox="0 0 320 200" class="door-svg">
+        <defs>
+          <linearGradient id="doorGrain" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#7a4326"/>
+            <stop offset="100%" stop-color="#5c3019"/>
+          </linearGradient>
+        </defs>
+        <!-- frame -->
+        <rect x="18" y="14" width="284" height="178" rx="6" fill="#2a1710"/>
+        <!-- glow behind opening doors -->
+        <rect x="26" y="20" width="268" height="166" rx="4" fill="#F2C744" class="door-glow"/>
+        <!-- left leaf, hinge at x=26 -->
+        <g id="leafLeft" style="transform-origin: 26px 103px;">
+          <rect x="26" y="20" width="134" height="166" fill="url(#doorGrain)" stroke="#2a1710" stroke-width="2"/>
+          <rect x="38" y="34" width="46" height="60" fill="none" stroke="#3a2013" stroke-width="2.5" rx="3"/>
+          <rect x="38" y="104" width="46" height="60" fill="none" stroke="#3a2013" stroke-width="2.5" rx="3"/>
+          <circle cx="150" cy="103" r="4" fill="#E4B23A"/>
+        </g>
+        <!-- right leaf, hinge at x=294 -->
+        <g id="leafRight" style="transform-origin: 294px 103px;">
+          <rect x="160" y="20" width="134" height="166" fill="url(#doorGrain)" stroke="#2a1710" stroke-width="2"/>
+          <rect x="236" y="34" width="46" height="60" fill="none" stroke="#3a2013" stroke-width="2.5" rx="3"/>
+          <rect x="236" y="104" width="46" height="60" fill="none" stroke="#3a2013" stroke-width="2.5" rx="3"/>
+          <circle cx="170" cy="103" r="4" fill="#E4B23A"/>
+        </g>
+      </svg>
+      <div class="door-caption">
+        <span class="progress-pct" id="progressPct">0%</span>
+        <span class="progress-label" id="progressLabel">Application progress</span>
+      </div>
+    </div>
+
+    <div class="status-cards">
+      <div class="status-card" id="cardPersonal">
+        <div class="status-row">
+          <span class="status-name">Personal Details</span>
+          <span class="status-pill pending" id="pillPersonal">PENDING</span>
+        </div>
+        <dl class="status-fields" id="fieldsPersonal"></dl>
+      </div>
+
+      <div class="status-card" id="cardCertificate">
+        <div class="status-row">
+          <span class="status-name">Form IV Certificate</span>
+          <span class="status-pill pending" id="pillCertificate">PENDING</span>
+        </div>
+        <p class="status-note" id="noteCertificate"></p>
+      </div>
+
+      <div class="status-card muted" id="cardGuarantor">
+        <div class="status-row">
+          <span class="status-name">Guarantor Info</span>
+          <span class="status-pill pending">PENDING</span>
+        </div>
+        <p class="status-note">Phase&nbsp;2 — coming after pilot approval</p>
+      </div>
+    </div>
+
+    <div class="dash-footer">
+      <span class="dash-footer-label">Session</span>
+      <code id="sessionIdShort">—</code>
+    </div>
+  </aside>
+
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
